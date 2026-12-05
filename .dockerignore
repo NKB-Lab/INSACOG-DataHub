@@ -1,0 +1,31 @@
+# Secrets & environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Git & CI metadata
+.git
+**/.git
+**/.github
+
+# Runtime & agent memory directories
+data/
+.projectmem/
+
+# Node / Nuxt artifacts
+frontend/node_modules/
+frontend/.nuxt/
+frontend/dist/
+
+# Python / Django artifacts
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.venv/
+backend/media/
+backend/static/
+
+# Logs, SQLite, OS metadata
+*.log
+*.sqlite*
+.DS_Store

@@ -1,0 +1,8 @@
+[submodule "backend"]
+	path = backend
+	url = git@github.com:animesh-workplace/sars-backend.git
+	branch = master
+[submodule "frontend"]
+	path = frontend
+	url = git@github.com:animesh-workplace/sars-frontend.git
+	branch = master

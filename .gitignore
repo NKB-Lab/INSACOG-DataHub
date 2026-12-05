@@ -1,0 +1,23 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Runtime data & logs
+data/*.sqlite*
+data/db/
+data/media/
+data/nginx-cache/
+data/nginx-logs/
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+
+# projectmem ephemeral runtime files (keep events.jsonl, summary.md, plan.md, PROJECT_MAP.md tracked)
+.projectmem/watch.pid
+.projectmem/watch.log
+.projectmem/structure.json
+
+.projectmem/events.jsonl
