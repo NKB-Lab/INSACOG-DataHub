@@ -18,6 +18,9 @@ services:
       ED25519_PRIVATE_KEY_HEX: "${ANUBIS_ED25519_PRIVATE_KEY_HEX:-}"
       OG_PASSTHROUGH: "true"
       WEBMASTER_EMAIL: "${ANUBIS_WEBMASTER_EMAIL:-admin@nibmg.ac.in}"
+      POLICY_FNAME: "/etc/anubis/botPolicies.yaml"
+    volumes:
+      - ./docker/anubis/botPolicies.yaml:/etc/anubis/botPolicies.yaml:ro
     depends_on:
       nginx:
         condition: service_healthy
