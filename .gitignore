@@ -15,6 +15,10 @@ data/nginx-logs/
 *.swp
 *.swo
 
+# Python bytecode
+__pycache__/
+*.py[cod]
+
 # projectmem ephemeral runtime files (keep events.jsonl, summary.md, plan.md, PROJECT_MAP.md tracked)
 .projectmem/watch.pid
 .projectmem/watch.log

@@ -4,7 +4,7 @@ services:
     container_name: insacog-datahub-anubis
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${HTTP_PORT:-8003}:8923"
+      - "127.0.0.1:${HTTP_PORT:-8002}:8923"
     environment:
       BIND: ":8923"
       TARGET: "http://nginx:8080"
@@ -17,8 +17,9 @@ services:
       COOKIE_PARTITIONED: "${ANUBIS_COOKIE_PARTITIONED:-true}"
       ED25519_PRIVATE_KEY_HEX: "${ANUBIS_ED25519_PRIVATE_KEY_HEX:-}"
       OG_PASSTHROUGH: "true"
-      WEBMASTER_EMAIL: "${ANUBIS_WEBMASTER_EMAIL:-admin@nibmg.ac.in}"
+      SERVE_ROBOTS_TXT: "false"
       POLICY_FNAME: "/etc/anubis/botPolicies.yaml"
+      WEBMASTER_EMAIL: "${ANUBIS_WEBMASTER_EMAIL:-admin@nibmg.ac.in}"
     volumes:
       - ./docker/anubis/botPolicies.yaml:/etc/anubis/botPolicies.yaml:ro
     depends_on:

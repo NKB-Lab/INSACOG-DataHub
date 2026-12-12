@@ -1,0 +1,57 @@
+# Development overlay for INSACOG DataHub: live code reload without image
+# rebuilds, Nginx cache bypass, and HTTP-friendly Anubis cookies.
+#
+#   ./scripts/manage.sh up --dev
+#   # or: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+#
+# Never use this overlay in production.
+# Rebuild images only for Dockerfile / dependency changes:
+#   ./scripts/manage.sh up --dev --build
+
+services:
+  frontend:
+    command: ["npm", "run", "dev"]
+    environment:
+      NODE_ENV: "development"
+      CHOKIDAR_USEPOLLING: "1"
+      COOKIE_SECURE: "false"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    read_only: false
+    mem_limit: 1536m
+    pids_limit: 256
+
+  backend:
+    command: ["python", "/dev-reload.py", "daphne", "-b", "0.0.0.0", "-p", "8000", "nibmg_sars.asgi:application"]
+    environment:
+      DEBUG: "True"
+      COOKIE_SECURE: "false"
+    volumes:
+      - ./backend:/app
+      - ./docker/backend/dev-reload.py:/dev-reload.py:ro
+      - ./data/db:/data/db
+      - ./data/media:/app/media
+      - static_files:/app/static
+    read_only: false
+
+  celery:
+    command: ["python", "/dev-reload.py", "celery", "-A", "nibmg_sars", "worker", "-l", "info", "--concurrency=2"]
+    environment:
+      DEBUG: "True"
+      COOKIE_SECURE: "false"
+    volumes:
+      - ./backend:/app
+      - ./docker/backend/dev-reload.py:/dev-reload.py:ro
+      - ./data/db:/data/db
+      - ./data/media:/app/media
+    read_only: false
+
+  nginx:
+    volumes:
+      - ./docker/nginx/dev-nocache.inc:/etc/nginx/conf.d/dev-nocache/dev-nocache.inc:ro
+
+  anubis:
+    environment:
+      COOKIE_SECURE: "false"
+      COOKIE_PARTITIONED: "false"

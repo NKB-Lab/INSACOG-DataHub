@@ -1,20 +1,36 @@
-# Anubis default-deny bot policy for INSACOG DataHub (/insacog).
-#
-# Challenges every request regardless of User-Agent so non-JS clients
-# (curl, python-requests, scrapers, crawlers) cannot bypass PoW by
-# changing or omitting their User-Agent. Only the lightweight health-check
-# endpoints used by Gatus are exempted.
+# Anubis bot policy for INSACOG DataHub (/insacog).
+# Order matters: first matching rule wins.
 
 bots:
-  - name: allow-healthcheck
-    path_regex: ^/insacog/(health|api/health(/(redis|celery))?/?)$
+  - name: allow-static-assets
+    path_regex: ^/insacog/(_nuxt/|css/|favicon\.ico|favicon\.svg|favicon\.png|favicon_dark\.png|favicon-96x96\.png|apple-touch-icon\.png|web-app-manifest-192x192\.png|web-app-manifest-512x512\.png|site\.webmanifest|og_image\.png|insacog_social\.png)$
+    action: ALLOW
+
+  - name: allow-robots-and-sitemap
+    path_regex: ^/insacog/(robots\.txt|sitemap\.xml)$
+    action: ALLOW
+
+  - name: allow-health-endpoints
+    path_regex: ^/insacog/(health|api/health(/(redis|celery))?)/?$
+    action: ALLOW
+
+  - name: deny-ai-crawlers-and-cli
+    user_agent_regex: '(?i)(gptbot|claudebot|claude-web|anthropic-ai|bytespider|ccbot|google-extended|applebot-extended|perplexitybot|amazonbot|meta-externalagent|facebookbot|omgili|yandexbot|petalbot|scrapy|python-requests|python-urllib|curl/|wget|httpclient|go-http-client|java/|libwww|okhttp)'
+    action: DENY
+
+  - name: allow-search-crawlers-public-pages
+    user_agent_regex: '(?i)(googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|applebot|slurp)'
+    action: ALLOW
+
+  - name: allow-social-preview-crawlers
+    user_agent_regex: '(?i)(facebookexternalhit|twitterbot|linkedinbot|slackbot|whatsapp|discordbot|telegrambot)'
     action: ALLOW
 
   - name: challenge-all-default-deny
     path_regex: ^/
     action: CHALLENGE
 
-dnsbl: false
+dnsbl: true
 
 status_codes:
   CHALLENGE: 200

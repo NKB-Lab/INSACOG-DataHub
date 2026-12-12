@@ -1,0 +1,23 @@
+# Rootless Podman overlay for INSACOG DataHub
+#
+# Maps container APP_UID:APP_GID (default 1000:1000) directly to the host user
+# so bind-mounted ./data/* (and ./backend, ./frontend in --dev mode) stay
+# writable and host-owned without running containers as UID 0.
+#
+# Usage on rootless Podman:
+#   ./scripts/manage.sh up
+#   # or: docker compose -f docker-compose.yml -f docker-compose.podman.yml up -d --build
+# (Do NOT apply this overlay on Docker Engine, which does not support keep-id.)
+
+services:
+  nginx:
+    userns_mode: keep-id
+
+  frontend:
+    userns_mode: keep-id
+
+  backend:
+    userns_mode: keep-id
+
+  celery:
+    userns_mode: keep-id
