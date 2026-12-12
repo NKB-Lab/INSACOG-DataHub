@@ -3,7 +3,7 @@
 
 bots:
   - name: allow-static-assets
-    path_regex: ^/insacog/(_nuxt/|css/|favicon\.ico|favicon\.svg|favicon\.png|favicon_dark\.png|favicon-96x96\.png|apple-touch-icon\.png|web-app-manifest-192x192\.png|web-app-manifest-512x512\.png|site\.webmanifest|og_image\.png|insacog_social\.png)$
+    path_regex: ^/insacog/(_nuxt/.*|css/.*|favicon\.ico|favicon\.svg|favicon\.png|favicon_dark\.png|favicon-96x96\.png|apple-touch-icon\.png|web-app-manifest-192x192\.png|web-app-manifest-512x512\.png|site\.webmanifest|og_image\.png|insacog_social\.png)$
     action: ALLOW
 
   - name: allow-robots-and-sitemap
@@ -23,7 +23,7 @@ bots:
     action: ALLOW
 
   - name: allow-social-preview-crawlers
-    user_agent_regex: '(?i)(facebookexternalhit|twitterbot|linkedinbot|slackbot|whatsapp|discordbot|telegrambot)'
+    user_agent_regex: '(?i)(facebookexternalhit|twitterbot|linkedinbot|slackbot|whatsapp|discordbot|telegrambot|opengraphbot|opengraph|iframely|embedly|bluesky|mastodon|skypeuripreview|pinterest)'
     action: ALLOW
 
   - name: challenge-all-default-deny
